@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pak Public School Ikhlas - 29 Years of Excellence in Education | Attock, Pakistan</title>
+    <meta name="description" content="Pak Public School in Pindi Gheb Ikhlas, Attock offers quality education from Nursery to 10th Class. 29 years of excellence with experienced teachers and modern facilities.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        :root {
+            --royal-blue: #0047AB;
+            --sky-blue: #5BA3E5;
+            --gold: #FFD700;
+            --white: #FFFFFF;
+            --light-gray: #F8FAFB;
+            --dark-text: #1E293B;
+            --gradient-primary: linear-gradient(135deg, #0047AB 0%, #5BA3E5 100%);
+            --gradient-secondary: linear-gradient(135deg, #5BA3E5 0%, #B8E0FF 100%);
+            --gradient-gold: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        }
+        
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 71, 171, 0.25);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, 
+                rgba(0, 71, 171, 0.95) 0%, 
+                rgba(91, 163, 229, 0.9) 50%,
+                rgba(0, 71, 171, 0.95) 100%),
+                url('data:image/svg+xml,%3Csvg width="100" height="100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M0 0h100v100H0z" fill="%230047AB"/%3E%3Cpath d="M50 0L100 50L50 100L0 50Z" fill="%235BA3E5" opacity="0.1"/%3E%3C/svg%3E');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .pattern-dots {
+            background-image: radial-gradient(circle, rgba(91, 163, 229, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shine-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .shine-effect:hover::before {
+            left: 100%;
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const motion = window.Motion || window.FramerMotion;
+
+        // Navigation Component
+        const Navigation = () => {
+            const [isScrolled, setIsScrolled] = useState(false);
+            const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setIsScrolled(window.scrollY > 50);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const menuItems = ['Home', 'About', 'Admissions', 'Classes', 'Faculty', 'Gallery', 'Contact'];
+
+            return (
+                <nav className={`fixed w-full z-50 transition-all duration-300 ${
+                    isScrolled ? 'bg-white shadow-lg py-3' : 'bg-transparent py-5'
+                }`}>
+                    <div className="container mx-auto px-4">
+                        <div className="flex items-center justify-between">
+                            {/* Logo */}
+                            <div className="flex items-center space-x-3">
+                                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center shadow-lg">
+                                    <span className="text-white font-bold text-xl">PPS</span>
+                                </div>
+                                <div>
+                                    <h1 className={`font-bold text-lg leading-tight ${
+                                        isScrolled ? 'text-blue-900' : 'text-white'
+                                    }`}>
+                                        Pak Public School
+                                    </h1>
+                                    <p className={`text-xs ${
+                                        isScrolled ? 'text-blue-600' : 'text-blue-100'
+                                    }`}>
+                                        Ikhlas, Attock
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Desktop Menu */}
+                            <div className="hidden md:flex items-center space-x-8">
+                                {menuItems.map((item) => (
+                                    <a
+                                        key={item}
+                                        href={`#${item.toLowerCase()}`}
+                                        className={`font-medium transition-all duration-300 hover:scale-105 ${
+                                            isScrolled 
+                                                ? 'text-gray-700 hover:text-blue-600' 
+                                                : 'text-white hover:text-yellow-300'
+                                        }`}
+                                    >
+                                        {item}
+                                    </a>
+                                ))}
+                                <a
+                                    href="#contact"
+                                    className="px-6 py-2.5 bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 font-semibold rounded-full hover:shadow-lg transition-all duration-300 hover:scale-105"
+                                >
+                                    Enroll Now
+                                </a>
+                            </div>
+
+                            {/* Mobile Menu Button */}
+                            <button
+                                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                                className={`md:hidden ${isScrolled ? 'text-blue-900' : 'text-white'}`}
+                            >
+                                <i className={`fas ${isMobileMenuOpen ? 'fa-times' : 'fa-bars'} text-2xl`}></i>
+                            </button>
+                        </div>
+
+                        {/* Mobile Menu */}
+                        {isMobileMenuOpen && (
+                            <div className="md:hidden mt-4 bg-white rounded-2xl shadow-2xl p-6 space-y-4">
+                                {menuItems.map((item) => (
+                                    <a
+                                        key={item}
+                                        href={`#${item.toLowerCase()}`}
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="block text-gray-700 hover:text-blue-600 font-medium transition-colors"
+                                    >
+                                        {item}
+                                    </a>
+                                ))}
+                                <a
+                                    href="#contact"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="block text-center px-6 py-2.5 bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 font-semibold rounded-full"
+                                >
+                                    Enroll Now
+                                </a>
+                            </div>
+                        )}
+                    </div>
+                </nav>
+            );
+        };
+
+        // Hero Section
+        const HeroSection = () => {
+            return (
+                <section id="home" className="relative min-h-screen flex items-center hero-gradient overflow-hidden">
+                    {/* Animated Background Blobs */}
+                    <div className="blob w-96 h-96 bg-blue-400 top-10 -left-20 floating" style={{animationDelay: '0s'}}></div>
+                    <div className="blob w-80 h-80 bg-sky-300 bottom-20 -right-20 floating" style={{animationDelay: '1s'}}></div>
+                    <div className="blob w-72 h-72 bg-yellow-300 top-1/2 left-1/3 floating" style={{animationDelay: '2s'}}></div>
+
+                    {/* Pattern Overlay */}
+                    <div className="absolute inset-0 pattern-dots"></div>
+
+                    <div className="container mx-auto px-4 relative z-10 py-32">
+                        <div className="grid md:grid-cols-2 gap-12 items-center">
+                            {/* Left Content */}
+                            <div className="text-white space-y-6 fade-in">
+                                <div className="inline-block px-4 py-2 bg-white/20 backdrop-blur-md rounded-full border border-white/30 mb-4">
+                                    <span className="text-yellow-300 font-semibold">
+                                        <i className="fas fa-award mr-2"></i>
+                                        29 Years of Excellence
+                                    </span>
+                                </div>
+                                
+                                <h1 className="text-5xl md:text-7xl font-extrabold leading-tight">
+                                    Welcome to
+                                    <span className="block text-yellow-300 mt-2">
+                                        Pak Public School
+                                    </span>
+                                    <span className="block text-3xl md:text-4xl mt-3 font-semibold text-blue-100">
+                                        Ikhlas
+                                    </span>
+                                </h1>
+                                
+                                <p className="text-xl md:text-2xl text-blue-50 leading-relaxed font-light">
+                                    Building Bright Futures with Quality Education, Discipline & Character
+                                </p>
+                                
+                                <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                                    <a
+                                        href="#admissions"
+                                        className="px-8 py-4 bg-gradient-to-r from-yellow-400 to-yellow-500 text-blue-900 font-bold rounded-full hover:shadow-2xl transition-all duration-300 hover:scale-105 text-center shine-effect"
+                                    >
+                                        <i className="fas fa-user-graduate mr-2"></i>
+                                        Apply Now
+                                    </a>
+                                    <a
+                                        href="#contact"
+                                        className="px-8 py-4 bg-white/20 backdrop-blur-md text-white font-bold rounded-full border-2 border-white/50 hover:bg-white hover:text-blue-900 transition-all duration-300 hover:scale-105 text-center"
+                                    >
+                                        <i className="fas fa-phone mr-2"></i>
+                                        Contact Us
+                                    </a>
+                                </div>
+
+                                {/* Quick Info */}
+                                <div className="grid grid-cols-2 gap-4 pt-8">
+                                    <div className="glass-effect rounded-2xl p-4 text-center">
+                                        <i className="fas fa-book-open text-3xl text-yellow-300 mb-2"></i>
+                                        <p className="font-semibold">Nursery to 10th</p>
+                                        <p className="text-sm text-blue-100">Complete Matric</p>
+                                    </div>
+                                    <div className="glass-effect rounded-2xl p-4 text-center">
+                                        <i className="fas fa-chalkboard-teacher text-3xl text-yellow-300 mb-2"></i>
+                                        <p className="font-semibold">Expert Faculty</p>
+                                        <p className="text-sm text-blue-100">Qualified Teachers</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Right Content - Floating Cards */}
+                            <div className="relative hidden md:block">
+                                <div className="relative z-10 space-y-6">
+                                    <div className="glass-effect rounded-3xl p-8 transform hover:scale-105 transition-all duration-300 floating" style={{animationDelay: '0.5s'}}>
+                                        <div className="flex items-center space-x-4">
+                                            <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-2xl flex items-center justify-center">
+                                                <i className="fas fa-graduation-cap text-3xl text-blue-900"></i>
+                                            </div>
+                                            <div>
+                                                <h3 className="text-xl font-bold text-white">Quality Education</h3>
+                                                <p className="text-blue-100">Excellence in Learning</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="glass-effect rounded-3xl p-8 transform hover:scale-105 transition-all duration-300 ml-8 floating" style={{animationDelay: '1s'}}>
+                                        <div className="flex items-center space-x-4">
+                                            <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center">
+                                                <i className="fas fa-shield-alt text-3xl text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 className="text-xl font-bold text-white">Safe Environment</h3>
+                                                <p className="text-blue-100">Secure Campus</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="glass-effect rounded-3xl p-8 transform hover:scale-105 transition-all duration-300 floating" style={{animationDelay: '1.5s'}}>
+                                        <div className="flex items-center space-x-4">
+                                            <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center">
+                                                <i className="fas fa-user-friends text-3xl text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 className="text-xl font-bold text-white">Character Building</h3>
+                                                <p className="text-blue-100">Moral Values</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Scroll Indicator */}
+                    <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+                        <i className="fas fa-chevron-down text-2xl"></i>
+                    </div>
+                </section>
+            );
+        };
+
+        // About Section
+        const AboutSection = () => {
+            return (
+                <section id="about" className="py-20 bg-gradient-to-b from-white to-blue-50 relative overflow-hidden">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-16">
+                            <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">About Us</span>
+                            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-3 mb-4">
+                                Pak Public School <span className="gradient-text">Ikhlas</span>
+                            </h2>
+                            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-400 mx-auto rounded-full"></div>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-12 items-center">
+                            <div className="space-y-6">
+                                <div className="bg-white rounded-3xl shadow-xl p-8 card-hover">
+                                    <div className="flex items-start space-x-4">
+                                        <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center flex-shrink-0">
+                                            <i className="fas fa-school text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-bold text-gray-900 mb-2">Our Mission</h3>
+                                            <p className="text-gray-600 leading-relaxed">
+                                                Pak Public School provides complete education from Nursery to 10th class, 
+                                                focusing on academic excellence, discipline, and moral values that shape 
+                                                successful futures.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-white rounded-3xl shadow-xl p-8 card-hover">
+                                    <div className="flex items-start space-x-4">
+                                        <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                            <i className="fas fa-star text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-bold text-gray-900 mb-2">Our Vision</h3>
+                                            <p className="text-gray-600 leading-relaxed">
+                                                Experienced and highly qualified teachers guide students toward becoming 
+                                                doctors, engineers, and successful professionals in a safe and modern 
+                                                learning environment.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-white rounded-3xl shadow-xl p-8 card-hover">
+                                    <div className="flex items-start space-x-4">
+                                        <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                            <i className="fas fa-heart text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-bold text-gray-900 mb-2">Our Values</h3>
+                                            <p className="text-gray-600 leading-relaxed">
+                                                We emphasize personality development, character building, and instilling 
+                                                strong moral values that prepare students for life beyond academics.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="relative">
+                                <div className="bg-gradient-to-br from-blue-600 to-sky-400 rounded-3xl p-8 text-white shadow-2xl">
+                                    <div className="space-y-8">
+                                        <div>
+                                            <div className="flex items-center space-x-3 mb-4">
+                                                <i className="fas fa-map-marker-alt text-yellow-300 text-2xl"></i>
+                                                <h4 className="text-xl font-bold">Location</h4>
+                                            </div>
+                                            <p className="text-blue-50 ml-11">
+                                                Pindi Gheb Ikhlas, Attock, Pakistan
+                                            </p>
+                                        </div>
+
+                                        <div>
+                                            <div className="flex items-center space-x-3 mb-4">
+                                                <i className="fas fa-book-reader text-yellow-300 text-2xl"></i>
+                                                <h4 className="text-xl font-bold">Education System</h4>
+                                            </div>
+                                            <p className="text-blue-50 ml-11">
+                                                Nursery to 10th Class - Full Matric System
+                                            </p>
+                                        </div>
+
+                                        <div>
+                                            <div className="flex items-center space-x-3 mb-4">
+                                                <i className="fas fa-award text-yellow-300 text-2xl"></i>
+                                                <h4 className="text-xl font-bold">Experience</h4>
+                                            </div>
+                                            <p className="text-blue-50 ml-11">
+                                                29 Years of Excellence in Education
+                                            </p>
+                                        </div>
+
+                                        <div>
+                                            <div className="flex items-center space-x-3 mb-4">
+                                                <i className="fas fa-user-tie text-yellow-300 text-2xl"></i>
+                                                <h4 className="text-xl font-bold">Principal</h4>
+                                            </div>
+                                            <p className="text-blue-50 ml-11">
+                                                Muhammad Amjad
+                                            </p>
+                                        </div>
+
+                                        <div className="pt-4 border-t border-blue-400">
+                                            <a href="#contact" className="inline-flex items-center space-x-2 text-yellow-300 font-semibold hover:text-yellow-400 transition-colors">
+                                                <i className="fas fa-phone"></i>
+                                                <span>03009768816</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Why Choose Us Section
+        const WhyChooseSection = () => {
+            const features = [
+                { icon: 'fa-chalkboard-teacher', title: 'Experienced Teachers', desc: 'Highly qualified faculty with years of expertise', color: 'from-blue-500 to-blue-700' },
+                { icon: 'fa-graduation-cap', title: 'Full Matric System', desc: 'Complete education from Nursery to 10th Class', color: 'from-purple-500 to-purple-700' },
+                { icon: 'fa-user-shield', title: 'Character Building', desc: 'Focus on moral values and ethics', color: 'from-green-500 to-green-700' },
+                { icon: 'fa-laptop-code', title: 'Modern Learning', desc: 'Contemporary teaching methods', color: 'from-orange-500 to-orange-700' },
+                { icon: 'fa-shield-alt', title: 'Safe Campus', desc: 'Secure and comfortable environment', color: 'from-red-500 to-red-700' },
+                { icon: 'fa-rocket', title: 'Personality Development', desc: 'Comprehensive student growth programs', color: 'from-indigo-500 to-indigo-700' },
+                { icon: 'fa-solar-panel', title: 'Solar Energy', desc: 'Uninterrupted power backup system', color: 'from-yellow-500 to-yellow-700' },
+                { icon: 'fa-tint', title: 'Clean Water', desc: 'Cold drinking water facility', color: 'from-cyan-500 to-cyan-700' },
+                { icon: 'fa-compass', title: 'Career Guidance', desc: 'Student support and counseling', color: 'from-pink-500 to-pink-700' },
+            ];
+
+            return (
+                <section className="py-20 bg-gradient-to-b from-blue-50 to-white">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-16">
+                            <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">Our Strengths</span>
+                            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-3 mb-4">
+                                Why Choose <span className="gradient-text">Pak Public School</span>
+                            </h2>
+                            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-400 mx-auto rounded-full"></div>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {features.map((feature, index) => (
+                                <div
+                                    key={index}
+                                    className="bg-white rounded-3xl shadow-lg p-8 card-hover group"
+                                >
+                                    <div className={`w-16 h-16 bg-gradient-to-br ${feature.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                                        <i className={`fas ${feature.icon} text-white text-2xl`}></i>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
+                                    <p className="text-gray-600 leading-relaxed">{feature.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Classes Section
+        const ClassesSection = () => {
+            const classes = [
+                { name: 'Nursery', age: '3-4 Years', color: 'from-pink-400 to-pink-600', icon: 'fa-baby' },
+                { name: 'Prep', age: '4-5 Years', color: 'from-purple-400 to-purple-600', icon: 'fa-child' },
+                { name: 'Class 1-2', age: '5-7 Years', color: 'from-blue-400 to-blue-600', icon: 'fa-book-reader' },
+                { name: 'Class 3-5', age: '8-10 Years', color: 'from-green-400 to-green-600', icon: 'fa-pencil-alt' },
+                { name: 'Class 6-8', age: '11-13 Years', color: 'from-yellow-400 to-yellow-600', icon: 'fa-calculator' },
+                { name: 'Class 9-10', age: '14-15 Years', color: 'from-red-400 to-red-600', icon: 'fa-graduation-cap' },
+            ];
+
+            return (
+                <section id="classes" className="py-20 bg-white">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-16">
+                            <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">Our Classes</span>
+                            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-3 mb-4">
+                                Complete <span className="gradient-text">Education System</span>
+                            </h2>
+                            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-400 mx-auto rounded-full"></div>
+                            <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+                                From Nursery to 10th Class - Full Matric Board System
+                            </p>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {classes.map((cls, index) => (
+                                <div
+                                    key={index}
+                                    className="bg-gradient-to-br from-white to-blue-50 rounded-3xl shadow-lg p-8 border-2 border-blue-100 card-hover group"
+                                >
+                                    <div className={`w-20 h-20 bg-gradient-to-br ${cls.color} rounded-3xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300`}>
+                                        <i className={`fas ${cls.icon} text-white text-3xl`}></i>
+                                    </div>
+                                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{cls.name}</h3>
+                                    <p className="text-gray-600 font-medium mb-4">{cls.age}</p>
+                                    <a href="#admissions" className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors">
+                                        Learn More
+                                        <i className="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                                    </a>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Facilities Section
+        const FacilitiesSection = () => {
+            const facilities = [
+                { icon: 'fa-solar-panel', title: 'Solar System', desc: 'Eco-friendly power backup' },
+                { icon: 'fa-bolt', title: 'Load Shedding Free', desc: 'Uninterrupted learning' },
+                { icon: 'fa-tint', title: 'Cold Water', desc: 'Clean drinking facility' },
+                { icon: 'fa-door-open', title: 'Modern Classrooms', desc: 'Comfortable learning spaces' },
+                { icon: 'fa-shield-alt', title: 'Safe Environment', desc: 'Secure campus' },
+                { icon: 'fa-user-tie', title: 'Qualified Staff', desc: 'Expert educators' },
+                { icon: 'fa-laptop', title: 'Modern Teaching', desc: 'Contemporary methods' },
+                { icon: 'fa-clipboard-check', title: 'Discipline System', desc: 'Character development' },
+            ];
+
+            return (
+                <section className="py-20 bg-gradient-to-b from-white to-blue-50">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-16">
+                            <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">What We Offer</span>
+                            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-3 mb-4">
+                                World-Class <span className="gradient-text">Facilities</span>
+                            </h2>
+                            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-400 mx-auto rounded-full"></div>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            {facilities.map((facility, index) => (
+                                <div
+                                    key={index}
+                                    className="bg-white rounded-2xl shadow-md p-6 text-center card-hover"
+                                >
+                                    <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-sky-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                        <i className={`fas ${facility.icon} text-white text-2xl`}></i>
+                                    </div>
+                                    <h3 className="text-lg font-bold text-gray-900 mb-2">{facility.title}</h3>
+                                    <p className="text-gray-600 text-sm">{facility.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Principal Message Section
+        const PrincipalSection = () => {
+            return (
+                <section className="py-20 bg-gradient-to-br from-blue-600 to-sky-400 text-white relative overflow-hidden">
+                    <div className="absolute inset-0 pattern-dots opacity-20"></div>
+                    
+                    <div className="container mx-auto px-4 relative z-10">
+                        <div className="max-w-4xl mx-auto">
+                            <div className="text-center mb-12">
+                                <span className="text-yellow-300 font-semibold text-sm uppercase tracking-wider">Leadership</span>
+                                <h2 className="text-4xl md:text-5xl font-extrabold mt-3 mb-4">
+                                    Principal's Message
+                                </h2>
+                                <div className="w-24 h-1 bg-yellow-300 mx-auto rounded-full"></div>
+                            </div>
+
+                            <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-8 md:p-12 border border-white/20">
+                                <div className="flex flex-col md:flex-row items-center gap-8">
+                                    <div className="w-40 h-40 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-3xl flex items-center justify-center flex-shrink-0">
+                                        <i className="fas fa-user-tie text-6xl text-white"></i>
+                                    </div>
+                                    
+                                    <div className="flex-1">
+                                        <h3 className="text-3xl font-bold mb-2">Muhammad Amjad</h3>
+                                        <p className="text-yellow-300 font-semibold mb-6">Principal, Pak Public School</p>
+                                        
+                                        <div className="space-y-4 text-blue-50 leading-relaxed">
+                                            <p>
+                                                <i className="fas fa-quote-left text-yellow-300 mr-2"></i>
+                                                For 29 years, Pak Public School has been committed to providing exceptional education 
+                                                that shapes not just academic excellence, but builds character and prepares students 
+                                                for successful futures.
+                                            </p>
+                                            <p>
+                                                Our dedicated faculty and modern facilities ensure that every student receives the 
+                                                guidance, support, and environment they need to become doctors, engineers, and leaders 
+                                                who will contribute positively to society.
+                                            </p>
+                                            <p>
+                                                We believe in nurturing both the mind and character, creating individuals who are not 
+                                                only knowledgeable but also principled, disciplined, and ready to face the challenges 
+                                                of tomorrow.
+                                                <i className="fas fa-quote-right text-yellow-300 ml-2"></i>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Achievements Counter Section
+        const AchievementsSection = () => {
+            const [counts, setCounts] = useState({
+                years: 0,
+                students: 0,
+                teachers: 0,
+                facilities: 0
+            });
+
+            useEffect(() => {
+                const duration = 2000;
+                const steps = 60;
+                const interval = duration / steps;
+
+                const targets = {
+                    years: 29,
+                    students: 500,
+                    teachers: 25,
+                    facilities: 8
+                };
+
+                let step = 0;
+                const timer = setInterval(() => {
+                    step++;
+                    const progress = step / steps;
+                    
+                    setCounts({
+                        years: Math.floor(targets.years * progress),
+                        students: Math.floor(targets.students * progress),
+                        teachers: Math.floor(targets.teachers * progress),
+                        facilities: Math.floor(targets.facilities * progress)
+                    });
+
+                    if (step >= steps) {
+                        clearInterval(timer);
+                        setCounts(targets);
+                    }
+                }, interval);
+
+                return () => clearInterval(timer);
+            }, []);
+
+            const achievements = [
+                { count: counts.years, suffix: '+', label: 'Years Experience', icon: 'fa-award', color: 'from-yellow-400 to-yellow-600' },
+                { count: counts.students, suffix: '+', label: 'Successful Students', icon: 'fa-user-graduate', color: 'from-blue-400 to-blue-600' },
+                { count: counts.teachers, suffix: '+', label: 'Skilled Teachers', icon: 'fa-chalkboard-teacher', color: 'from-green-400 to-green-600' },
+                { count: counts.facilities, suffix: '+', label: 'Modern Facilities', icon: 'fa-building', color: 'from-purple-400 to-purple-600' },
+            ];
+
+            return (
+                <section className="py-20 bg-white">
+                    <div className="container mx-auto px-4">
+                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            {achievements.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className="text-center bg-gradient-to-b from-blue-50 to-white rounded-3xl p-8 shadow-lg card-hover"
+                                >
+                                    <div className={`w-20 h-20 bg-gradient-to-br ${item.color} rounded-3xl flex items-center justify-center mx-auto mb-6`}>
+                                        <i className={`fas ${item.icon} text-white text-3xl`}></i>
+                                    </div>
+                                    <div className="text-5xl font-extrabold text-gray-900 mb-2 counter">
+                                        {item.count}{item.suffix}
+                                    </div>
+                                    <div className="text-gray-600 font-semibold">{item.label}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Gallery Section
+        const GallerySection = () => {
+            const galleryItems = [
+                { icon: 'fa-book-reader', title: 'Students Learning', color: 'from-blue-500 to-blue-700' },
+                { icon: 'fa-users', title: 'Classroom Activities', color: 'from-green-500 to-green-700' },
+                { icon: 'fa-school', title: 'School Building', color: 'from-purple-500 to-purple-700' },
+                { icon: 'fa-flask', title: 'Science Lab', color: 'from-orange-500 to-orange-700' },
+                { icon: 'fa-laptop', title: 'Computer Learning', color: 'from-cyan-500 to-cyan-700' },
+                { icon: 'fa-flag', title: 'Discipline Activities', color: 'from-red-500 to-red-700' },
+            ];
+
+            return (
+                <section id="gallery" className="py-20 bg-gradient-to-b from-blue-50 to-white">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-16">
+                            <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">Campus Life</span>
+                            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-3 mb-4">
+                                School <span className="gradient-text">Gallery</span>
+                            </h2>
+                            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-400 mx-auto rounded-full"></div>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {galleryItems.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className={`relative h-64 bg-gradient-to-br ${item.color} rounded-3xl overflow-hidden group cursor-pointer`}
+                                >
+                                    <div className="absolute inset-0 flex items-center justify-center">
+                                        <i className={`fas ${item.icon} text-white text-6xl opacity-30 group-hover:scale-110 transition-transform duration-300`}></i>
+                                    </div>
+                                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors duration-300"></div>
+                                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                                        <h3 className="text-xl font-bold">{item.title}</h3>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Testimonials Section
+        const TestimonialsSection = () => {
+            const testimonials = [
+                {
+                    name: 'Ayesha Khan',
+                    role: 'Parent',
+                    text: 'Pak Public School has transformed my child\'s life. The teachers are dedicated and the environment is perfect for learning.',
+                    rating: 5
+                },
+                {
+                    name: 'Ahmed Ali',
+                    role: 'Student - Class 10',
+                    text: 'The quality of education and support from teachers helped me achieve excellent results in my board exams.',
+                    rating: 5
+                },
+                {
+                    name: 'Fatima Malik',
+                    role: 'Parent',
+                    text: 'Safe environment, qualified teachers, and focus on character building make this school exceptional.',
+                    rating: 5
+                }
+            ];
+
+            return (
+                <section className="py-20 bg-white">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-16">
+                            <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">Testimonials</span>
+                            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-3 mb-4">
+                                What Parents & Students <span className="gradient-text">Say</span>
+                            </h2>
+                            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-400 mx-auto rounded-full"></div>
+                        </div>
+
+                        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                            {testimonials.map((testimonial, index) => (
+                                <div
+                                    key={index}
+                                    className="bg-gradient-to-b from-blue-50 to-white rounded-3xl p-8 shadow-lg card-hover"
+                                >
+                                    <div className="flex mb-4">
+                                        {[...Array(testimonial.rating)].map((_, i) => (
+                                            <i key={i} className="fas fa-star text-yellow-400"></i>
+                                        ))}
+                                    </div>
+                                    <p className="text-gray-700 italic mb-6 leading-relaxed">
+                                        "{testimonial.text}"
+                                    </p>
+                                    <div className="flex items-center space-x-3">
+                                        <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-sky-400 rounded-full flex items-center justify-center">
+                                            <i className="fas fa-user text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-gray-900">{testimonial.name}</h4>
+                                            <p className="text-sm text-gray-600">{testimonial.role}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Contact Section
+        const ContactSection = () => {
+            return (
+                <section id="contact" className="py-20 bg-gradient-to-b from-blue-50 to-white">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-16">
+                            <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
+                            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-3 mb-4">
+                                Contact <span className="gradient-text">Us</span>
+                            </h2>
+                            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-sky-400 mx-auto rounded-full"></div>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                            {/* Contact Info */}
+                            <div className="space-y-6">
+                                <div className="bg-white rounded-3xl shadow-lg p-8">
+                                    <div className="flex items-start space-x-4">
+                                        <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                            <i className="fas fa-phone text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-bold text-gray-900 mb-2">Phone Number</h3>
+                                            <a href="tel:03009768816" className="text-blue-600 font-semibold text-lg hover:text-blue-700">
+                                                03009768816
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-white rounded-3xl shadow-lg p-8">
+                                    <div className="flex items-start space-x-4">
+                                        <div className="w-14 h-14 bg-gradient-to-br from-green-500 to-green-700 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                            <i className="fas fa-map-marker-alt text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-bold text-gray-900 mb-2">Location</h3>
+                                            <p className="text-gray-700">
+                                                Pindi Gheb Ikhlas<br />
+                                                Attock, Pakistan
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-white rounded-3xl shadow-lg p-8">
+                                    <div className="flex items-start space-x-4">
+                                        <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                            <i className="fas fa-clock text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-bold text-gray-900 mb-2">School Hours</h3>
+                                            <p className="text-gray-700">
+                                                Monday - Friday<br />
+                                                8:00 AM - 2:00 PM
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-gradient-to-br from-blue-600 to-sky-400 rounded-3xl p-8 text-white">
+                                    <h3 className="text-2xl font-bold mb-4">Follow Us</h3>
+                                    <div className="flex space-x-4">
+                                        <a href="#" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center hover:bg-white/30 transition-colors">
+                                            <i className="fab fa-facebook-f text-xl"></i>
+                                        </a>
+                                        <a href="#" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center hover:bg-white/30 transition-colors">
+                                            <i className="fab fa-instagram text-xl"></i>
+                                        </a>
+                                        <a href="#" className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center hover:bg-white/30 transition-colors">
+                                            <i className="fab fa-youtube text-xl"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Contact Form */}
+                            <div className="bg-white rounded-3xl shadow-lg p-8">
+                                <h3 className="text-2xl font-bold text-gray-900 mb-6">Send Us a Message</h3>
+                                <div className="space-y-4">
+                                    <div>
+                                        <label className="block text-gray-700 font-semibold mb-2">Your Name</label>
+                                        <input
+                                            type="text"
+                                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                                            placeholder="Enter your name"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                                        <input
+                                            type="tel"
+                                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                                            placeholder="Enter your phone"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-gray-700 font-semibold mb-2">Email Address</label>
+                                        <input
+                                            type="email"
+                                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                                            placeholder="Enter your email"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label className="block text-gray-700 font-semibold mb-2">Your Message</label>
+                                        <textarea
+                                            rows="4"
+                                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors resize-none"
+                                            placeholder="Write your message..."
+                                        ></textarea>
+                                    </div>
+                                    <button className="w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-sky-400 text-white font-bold rounded-xl hover:shadow-lg transition-all duration-300 hover:scale-105">
+                                        <i className="fas fa-paper-plane mr-2"></i>
+                                        Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Map */}
+                        <div className="mt-12 rounded-3xl overflow-hidden shadow-2xl h-96">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26697.819595348343!2d72.42167499999999!3d33.6842897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df0ddda3c29bd5%3A0x7e8c8e8e8e8e8e8e!2sPindi%20Gheb%2C%20Attock%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0 }}
+                                allowFullScreen=""
+                                loading="lazy"
+                            ></iframe>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // Footer
+        const Footer = () => {
+            return (
+                <footer className="bg-gradient-to-b from-gray-900 to-black text-white py-12">
+                    <div className="container mx-auto px-4">
+                        <div className="grid md:grid-cols-4 gap-8 mb-8">
+                            {/* School Info */}
+                            <div className="space-y-4">
+                                <div className="flex items-center space-x-3 mb-4">
+                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center">
+                                        <span className="text-white font-bold text-lg">PPS</span>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold text-lg">Pak Public School</h3>
+                                        <p className="text-sm text-gray-400">Ikhlas, Attock</p>
+                                    </div>
+                                </div>
+                                <p className="text-gray-400 text-sm leading-relaxed">
+                                    29 Years of Excellence in Education - Building Bright Futures
+                                </p>
+                            </div>
+
+                            {/* Quick Links */}
+                            <div>
+                                <h4 className="font-bold text-lg mb-4">Quick Links</h4>
+                                <ul className="space-y-2">
+                                    <li><a href="#home" className="text-gray-400 hover:text-blue-400 transition-colors">Home</a></li>
+                                    <li><a href="#about" className="text-gray-400 hover:text-blue-400 transition-colors">About Us</a></li>
+                                    <li><a href="#classes" className="text-gray-400 hover:text-blue-400 transition-colors">Classes</a></li>
+                                    <li><a href="#gallery" className="text-gray-400 hover:text-blue-400 transition-colors">Gallery</a></li>
+                                    <li><a href="#contact" className="text-gray-400 hover:text-blue-400 transition-colors">Contact</a></li>
+                                </ul>
+                            </div>
+
+                            {/* Contact Info */}
+                            <div>
+                                <h4 className="font-bold text-lg mb-4">Contact Info</h4>
+                                <ul className="space-y-3 text-gray-400 text-sm">
+                                    <li className="flex items-start space-x-2">
+                                        <i className="fas fa-map-marker-alt mt-1 text-blue-400"></i>
+                                        <span>Pindi Gheb Ikhlas<br />Attock, Pakistan</span>
+                                    </li>
+                                    <li className="flex items-center space-x-2">
+                                        <i className="fas fa-phone text-blue-400"></i>
+                                        <a href="tel:03009768816" className="hover:text-blue-400">03009768816</a>
+                                    </li>
+                                    <li className="flex items-center space-x-2">
+                                        <i className="fas fa-user-tie text-blue-400"></i>
+                                        <span>Principal: Muhammad Amjad</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            {/* School Hours */}
+                            <div>
+                                <h4 className="font-bold text-lg mb-4">School Hours</h4>
+                                <ul className="space-y-2 text-gray-400 text-sm">
+                                    <li>Monday - Friday</li>
+                                    <li>8:00 AM - 2:00 PM</li>
+                                    <li className="pt-4 text-blue-400 font-semibold">Nursery to 10th Class</li>
+                                    <li className="text-gray-400">Full Matric System</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div className="border-t border-gray-800 pt-8">
+                            <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                                <p className="text-gray-400 text-sm">
+                                    © 2024 Pak Public School Ikhlas. All rights reserved.
+                                </p>
+                                <div className="flex space-x-4">
+                                    <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                                        <i className="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition-colors">
+                                        <i className="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors">
+                                        <i className="fab fa-youtube"></i>
+                                    </a>
+                                    <a href="https://wa.me/923009768816" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-600 transition-colors">
+                                        <i className="fab fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            );
+        };
+
+        // Main App Component
+        const App = () => {
+            return (
+                <div className="min-h-screen">
+                    <Navigation />
+                    <HeroSection />
+                    <AboutSection />
+                    <WhyChooseSection />
+                    <ClassesSection />
+                    <FacilitiesSection />
+                    <PrincipalSection />
+                    <AchievementsSection />
+                    <GallerySection />
+                    <TestimonialsSection />
+                    <ContactSection />
+                    <Footer />
+                </div>
+            );
+        };
+
+        // Render App
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
